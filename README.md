@@ -2,8 +2,16 @@
 
 `ps aux` tells you a process exists. SHER Process Explorer tells you why it is misbehaving — with evidence pointing at the exact raw source for every claim.
 
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![CI](../SHER-Process-Explorer/actions/workflows/ci.yml/badge.svg)](../SHER-Process-Explorer/actions/workflows/ci.yml)
+<!-- badges:start -->
+[![License](https://img.shields.io/github/license/Mullassery/SHER-Process-Explorer)](https://github.com/Mullassery/SHER-Process-Explorer/blob/main/LICENSE)
+
+[![CI](https://github.com/Mullassery/SHER-Process-Explorer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mullassery/SHER-Process-Explorer/actions/workflows/ci.yml)
+
+[![GitHub Stars](https://img.shields.io/github/stars/Mullassery/SHER-Process-Explorer?style=social)](https://github.com/Mullassery/SHER-Process-Explorer/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/Mullassery/SHER-Process-Explorer?style=social)](https://github.com/Mullassery/SHER-Process-Explorer/forks)
+[![Last Commit](https://img.shields.io/github/last-commit/Mullassery/SHER-Process-Explorer)](https://github.com/Mullassery/SHER-Process-Explorer/commits/main)
+[![Open Issues](https://img.shields.io/github/issues/Mullassery/SHER-Process-Explorer)](https://github.com/Mullassery/SHER-Process-Explorer/issues)
+<!-- badges:end -->
 
 ## What it is
 
