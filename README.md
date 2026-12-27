@@ -44,7 +44,7 @@ It is a Rust workspace of eight crates (about 172 tests, CI green) with a CLI (`
 - **No AI narrative layer yet.** Phase 7 (an optional, opt-in LLM layer over `Finding`/`Evidence`) is not started; it is explicitly intended never to replace the deterministic evidence engine.
 - **Not a real-time kernel observability platform.** Some instrumented paths (live `/proc`, `perf`/`strace`/`bpftrace`/`journalctl`, signal delivery) are Linux-gated and validated in privileged containers, not on macOS.
 - **Not published anywhere.** The `.deb`/`.rpm`/AUR packages are built and verified but there is no tagged GitHub release or distro repo yet — build from source for now.
-- **Known tooling limitations:** `cargo audit`/`cargo deny` are wired into CI but have not been observed to execute (no network route to the advisory DB in sandboxes tested so far), and one transitive dependency (`ttf-parser`, RUSTSEC-2026-0192) is unmaintained with no live vulnerability and no upstream fix yet.
+- **Known dependency issues:** `cargo audit` runs in CI with one exception, RUSTSEC-2026-0724 in `zbus`, which affects only `sher-gui` and has no usable upstream fix yet (see [SECURITY.md](SECURITY.md#dependency-security)). `ttf-parser` (RUSTSEC-2026-0192) is unmaintained, with no known vulnerability.
 
 ## Project status
 

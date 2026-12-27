@@ -67,3 +67,9 @@ jobs:
         uses: rustsec/audit-check@v2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          # RUSTSEC-2026-0724 (zbus, medium): a malformed D-Bus message can cut
+          # the GUI off from the accessibility bus. zbus comes in through
+          # eframe -> accesskit_unix, whose newest release still needs zbus 5;
+          # the fix is only in 6.9.0. Remove this once eframe pulls in
+          # zbus >= 6.9.0 (check with `cargo tree -i zbus`).
+          ignore: RUSTSEC-2026-0724

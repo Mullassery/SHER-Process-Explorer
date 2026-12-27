@@ -80,12 +80,19 @@ There is no dedicated security email address and no bug bounty program.
 
 ## Dependency security
 
-`cargo audit` / `cargo deny` are not yet wired into CI (tracked in
-`docs/internal/ROADMAP_HONEST.md`). Dependencies were last spot-checked manually during
-this audit pass; this repo currently has no automated, recurring dependency
-vulnerability scan. Dependabot (`.github/dependabot.yml`) is configured to
-open PRs for outdated/vulnerable `cargo` and GitHub Actions dependencies,
-but nothing currently fails CI on a known advisory.
+CI runs `cargo audit` on every push and pull request to `main` and fails on a
+known vulnerability. `cargo deny` is not used. Dependabot
+(`.github/dependabot.yml`) opens PRs for outdated or vulnerable `cargo` and
+GitHub Actions dependencies.
+
+One advisory is currently excepted, and **the flaw is still present**:
+
+- [RUSTSEC-2026-0724](https://rustsec.org/advisories/RUSTSEC-2026-0724)
+  (`zbus` 5, medium, denial of service). A malformed D-Bus message can cut
+  `sher-gui` off from the accessibility bus, so a screen reader stops working
+  with it. `zbus` comes in through `eframe`'s accessibility support, whose
+  newest release cannot use the fixed version (6.9.0). The exception goes away
+  once `eframe` can. `sher` and `sherd` do not use `zbus`.
 
 ## Scope
 
